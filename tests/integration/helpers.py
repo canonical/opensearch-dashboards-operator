@@ -550,8 +550,8 @@ def get_dashboard_ca_cert(model_full_name: str, unit: str) -> bool:
         return True
     else:
         cmd = (
-            f"JUJU_MODEL={model_full_name} juju scp "
-            f"ubuntu@{unit}:/var/snap/opensearch-dashboards/current/etc/opensearch-dashboards/certificates/ca.pem ./"
+            f"JUJU_MODEL={model_full_name} juju ssh {unit} sudo cat "
+            "/var/snap/opensearch-dashboards/current/etc/opensearch-dashboards/certificates/ca.pem > ca.pem"
         )
 
     try:
